@@ -1,0 +1,738 @@
+# # [window]
+# # startup_mode = "Fullscreen"
+# #
+# # # [font]
+# # # normal = { family = "JetBrains Mono", style = "Bold Italic" }
+# # # size = 11.0
+# #
+# # [colors.primary]
+# # background = "#0d0d0d"
+# # foreground = "#d0d0d0"
+# #
+# #
+# # [terminal.shell]
+# # program = "/bin/bash"
+# # args = ["--login"]
+# #
+# #
+# # [env]
+# # TERM = "xterm-256color"
+# #
+# # [terminal]
+# #
+# # [[keyboard.bindings]]
+# # key = "Enter"
+# # mods = "Alt"
+# # action = "ToggleFullscreen"
+# #
+# #
+# # [font]
+# # normal = { family = "FiraCode Nerd Font", style = "Bold Italic" }
+# # # bold = { family = "FiraCode Nerd Font", style = "Bold" }
+# # # italic = { family = "FiraCode Nerd Font", style = "Italic" }
+# # size = 12.0
+# #
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+# # ~/.config/alacritty/alacritty.toml
+# # === OVERVIEW ===
+# # This is a comprehensive configuration file for Alacritty, a cross-platform,
+# # GPU-accelerated terminal emulator. It demonstrates a wide range of
+# # configurable options, from basic appearance to advanced keybindings.
+# # It's tailored for a development workflow involving Tmux, Neovim, and Java.
+# # Many sections are commented out by default to provide a clean starting point.
+# # You can uncomment and adjust settings as needed.
+#
+# # === IMPORTS (Alacritty 0.20+) ===
+# # Alacritty supports importing other TOML files for modularity.
+# # This can be useful for separating themes or keybindings.
+# # Example:
+# # import = [
+# #   "~/.config/alacritty/themes/themes/tokyo-night.toml", # Import a theme file
+# #   "~/.config/alacritty/keybindings.toml"               # Import keybindings
+# # ]
+#
+# # === ENVIRONMENT ===
+# # Set environment variables for programs launched inside Alacritty.
+# [env]
+# # TERM is crucial for terminal capability detection by applications.
+# # 'alacritty' is the most accurate, but 'xterm-256color' ensures maximum compatibility.
+# # For Tmux/Neovim/Java tools, 'xterm-256color' is often a safe choice.
+# TERM = "xterm-256color"
+# # Example of setting another environment variable:
+# # WINIT_X11_SCALE_FACTOR = "1.0" # Force a specific DPI scale on X11
+#
+# # === WINDOW ===
+# # Configure the Alacritty window's appearance and behavior.
+# [window]
+# # Dimensions in character columns (width) and lines (height).
+# # dimensions = { columns = 80, lines = 24 }
+#
+# # Pixel padding around the terminal grid within the window.
+# padding = { x = 6, y = 6 } # Adds a bit of space, similar to WezTerm config
+#
+# # Spread padding evenly (default: false).
+# # dynamic_padding = false
+#
+# # Decorations: Full, None, Transparent, Buttonless (macOS).
+# decorations = "Full"
+#
+# # Opacity (requires compositor support, e.g., on Wayland or with compositor on X11).
+# # opacity = 1.0 # 1.0 = opaque, 0.0 = fully transparent
+#
+# # Startup mode: Windowed, Maximized, Fullscreen.
+# # startup_mode = "Windowed" # Default. Change to "Fullscreen" if desired.
+# # startup_mode = "Fullscreen" # Uncomment to start fullscreen
+#
+# # Window title (can be overridden by shell programs).
+# # title = "Alacritty"
+#
+# # Window class (Linux/BSD, useful for window manager rules).
+# # class = { instance = "Alacritty", general = "Alacritty" }
+#
+# # Gtk theme variant (Linux/BSD).
+# # gtk_theme_variant = "Dark" # Or "Light". Depends on system theme support.
+#
+# # === SCROLLING ===
+# # Configure the scrollback buffer.
+# [scrolling]
+# # Maximum number of lines in the scrollback buffer.
+# history = 10000 # Generous buffer for reviewing output
+#
+# # Multiplier for mouse scrolling speed.
+# # multiplier = 3 # Default is usually fine
+#
+# # === FONT ===
+# # Define the font used for terminal text.
+# [font]
+# # Font size in points.
+# size = 12.0 # Adjust to your preference
+#
+# # Offset for extra space around characters.
+# # offset = { x = 0, y = 0 }
+#
+# # Offset for positioning glyphs within their cells.
+# # glyph_offset = { x = 0, y = 0 }
+#
+# # Use built-in font for box drawing characters (improves rendering).
+# # builtin_box_drawing = true # Usually good to keep enabled
+#
+# # === FONT FACES ===
+# # Specify the font family and style for different text weights.
+# # Ensure the specified fonts are installed on your system.
+# # Using a Nerd Font like FiraCode Nerd Font provides icons/glyphs for tools like Neovim.
+# [font.normal]
+# family = "FiraCode Nerd Font" # Primary font
+# style = "Retina"              # Or "Regular", "Medium" depending on your preference
+#
+# # [font.bold]
+# # family = "FiraCode Nerd Font"
+# # style = "Bold"
+#
+# # [font.italic]
+# # family = "FiraCode Nerd Font"
+# # style = "Italic"
+#
+# # [font.bold_italic]
+# # family = "FiraCode Nerd Font"
+# # style = "Bold Italic"
+#
+# # === COLORS ===
+# # Define the color scheme. This example uses a variant of Tokyo Night.
+# # You can find many themes online and convert them to TOML format.
+# # This section defines the palette used for text and backgrounds.
+# [colors.primary]
+# background = "#1a1b26" # Tokyo Night background
+# foreground = "#c0caf5" # Tokyo Night foreground/text
+#
+# # [colors.cursor] # Customize cursor color if desired
+# # text = "#1a1b26"   # Color of text under cursor
+# # cursor = "#c0caf5" # Color of the cursor itself
+#
+# # Normal colors (ANSI 16 color palette)
+# [colors.normal]
+# black = "#15161e"
+# red = "#f7768e"
+# green = "#9ece6a"
+# yellow = "#e0af68"
+# blue = "#7aa2f7"
+# magenta = "#bb9af7"
+# cyan = "#7dcfff"
+# white = "#a9b1d6"
+#
+# # Bright colors (ANSI 16 color palette)
+# [colors.bright]
+# black = "#414868"
+# red = "#f7768e"
+# green = "#9ece6a"
+# yellow = "#e0af68"
+# blue = "#7aa2f7"
+# magenta = "#bb9af7"
+# cyan = "#7dcfff"
+# white = "#c0caf5"
+#
+# # === BELL ===
+# # Configure the terminal bell (audible/visual alerts).
+# [bell]
+# # Animation effect for visual bell.
+# # animation = "EaseOutExpo" # Default
+#
+# # Duration of the visual bell flash in milliseconds.
+# duration = 0 # Disable visual bell by setting duration to 0
+#
+# # Color of the visual bell flash.
+# # color = "#ffffff" # Default is white
+#
+# # === SELECTION ===
+# # Configure how text is selected and copied.
+# [selection]
+# # Characters that act as separators for "semantic" selection (double-click).
+# # semantic_escape_chars = ",│`|:\"' ()[]{}<>" # Default
+#
+# # Automatically copy selected text to the clipboard.
+# # save_to_clipboard = false # Default. Enable if you prefer auto-copy.
+#
+# # === CURSOR ===
+# # Configure the appearance and behavior of the text cursor.
+# [cursor]
+# # Cursor style.
+# [cursor.style]
+# shape = "Beam"    # Options: Block, Underline, Beam
+# blinking = "On"   # Options: Never, Off, On, Always
+#
+# # Style when Vi mode is active (if used).
+# # [cursor.vi_mode_style]
+# # shape = "Underline"
+# # blinking = "Off"
+#
+# # Blinking interval in milliseconds.
+# # blink_interval = 750 # Default
+#
+# # Render cursor as a hollow box when the window is not focused.
+# # unfocused_hollow = true # Default
+#
+# # Thickness of the cursor relative to the cell width (for Beam/Underline).
+# # thickness = 0.15 # Default
+#
+# # === LIVE CONFIG RELOAD ===
+# # Automatically reload the config file when it changes.
+# # live_config_reload = true # Default is true
+#
+# # === SHELL ===
+# # Specify the command to run as your shell.
+# # This is crucial for launching Tmux automatically.
+# # To make every Alacritty window/tab start Tmux:
+# [terminal.shell]
+# # Find the correct path using `which tmux`
+# program = "/usr/bin/tmux" # Adjust path if necessary (e.g., /bin/tmux)
+# # Arguments for the tmux command.
+# # `new-session -A` attaches to an existing session named 'default' or creates it.
+# args = ["new-session", "-A"]
+# # Example for a named session:
+# # args = ["new-session", "-A", "-s", "main"]
+#
+# # === WORKING DIRECTORY ===
+# # Set the initial working directory for new windows.
+# # working_directory = "/home/username" # Uncomment and set if needed
+#
+# # === MOUSE ===
+# # Configure mouse interaction behavior.
+# [mouse]
+# # Hide the cursor when typing.
+# hide_when_typing = false # Default. Set to true if preferred.
+#
+# # === HINTS (Alacritty 0.13+) ===
+# # Configure keyboard hints for opening links, etc.
+# # Requires Alacritty 0.13 or newer.
+# # [hints]
+# # Alphabet for hint labels.
+# # alphabet = "jfkdls;ahgurieowpq"
+#
+# # [[hints.enabled]]
+# # # Example: Open URLs with Ctrl+Shift+U
+# # regex = "(ipfs:|ipns:|magnet:|mailto:|gemini:|gopher:|https:|http:|news:|file:|git:|ssh:|ftp:)[^\u0000-\u001F\u007F-\u009F<>\"\\s{-}\\^⟨⟩`]+"
+# # command = "xdg-open" # Use "open" on macOS
+# # post_processing = true
+# # mouse = { enabled = true, mods = "None" }
+# # binding = { key = "U", mods = "Control|Shift" }
+#
+# # === KEY BINDINGS ===
+# # Define custom keyboard shortcuts.
+# # Alacritty keybindings mainly send strings/keys or perform simple actions.
+# # Complex window/pane management is handled by Tmux.
+# [[keyboard.bindings]]
+# # === Toggle Fullscreen ===
+# # Standard OS shortcut is often F11. This provides an alternative.
+# key = "F"
+# mods = "Control|Shift" # Example: Ctrl+Shift+F
+# action = "ToggleFullscreen"
+#
+# # [[keyboard.bindings]]
+# # # === Increase Font Size ===
+# # key = "Plus" # Usually requires Shift on US keyboards
+# # mods = "Control"
+# # action = "IncreaseFontSize"
+#
+# # [[keyboard.bindings]]
+# # # === Decrease Font Size ===
+# # key = "Minus"
+# # mods = "Control"
+# # action = "DecreaseFontSize"
+#
+# # [[keyboard.bindings]]
+# # # === Reset Font Size ===
+# # key = "Key0" # The zero key
+# # mods = "Control"
+# # action = "ResetFontSize"
+#
+# # [[keyboard.bindings]]
+# # # === Copy (if default doesn't work) ===
+# # key = "C"
+# # mods = "Control|Shift"
+# # action = "Copy"
+#
+# # [[keyboard.bindings]]
+# # # === Paste (if default doesn't work) ===
+# # key = "V"
+# # mods = "Control|Shift"
+# # action = "Paste"
+#
+# # === Tmux Command Shortcuts ===
+# # These bindings send the Ctrl+Space prefix (`\u0000`) followed by a Tmux command key
+# # directly to the terminal (which should be running Tmux).
+# # This allows you to trigger Tmux actions using Alacritty shortcuts.
+# # Remember to configure Tmux with `prefix C-Space` for these to work correctly.
+#
+# # Example: Ctrl+Alt+N to create a new Tmux window (sends Ctrl+Space c)
+# [[keyboard.bindings]]
+# key = "N"
+# mods = "Control|Alt"
+# chars = "\u0000c" # \u0000 is the Unicode escape for \x00 (Ctrl+Space)
+#
+# # Example: Ctrl+Alt+X to kill a pane/window (sends Ctrl+Space x)
+# [[keyboard.bindings]]
+# key = "X"
+# mods = "Control|Alt"
+# chars = "\u0000x"
+#
+# # Example: Ctrl+Alt+V to split window vertically (sends Ctrl+Space ")
+# [[keyboard.bindings]]
+# key = "V"
+# mods = "Control|Alt"
+# chars = "\u0000\""
+#
+# # Example: Ctrl+Alt+H to split window horizontally (sends Ctrl+Space %)
+# [[keyboard.bindings]]
+# key = "H"
+# mods = "Control|Alt"
+# chars = "\u0000%"
+#
+# # Example: Ctrl+Alt+O to select the next pane (sends Ctrl+Space o)
+# [[keyboard.bindings]]
+# key = "O"
+# mods = "Control|Alt"
+# chars = "\u0000o"
+#
+# # Example: Ctrl+Alt+R to reload the Tmux configuration (sends Ctrl+Space r)
+# [[keyboard.bindings]]
+# key = "R"
+# mods = "Control|Alt"
+# chars = "\u0000r"
+#
+# # Add more Tmux keybindings as needed, following the \u0000<key> pattern.
+# # Example: Ctrl+Alt+L to select the previous pane (sends Ctrl+Space ;)
+# # [[keyboard.bindings]]
+# # key = "L"
+# # mods = "Control|Alt"
+# # chars = "\u0000;"
+#
+# # === DEBUG ===
+# # Options for debugging Alacritty itself (usually not needed).
+# # [debug]
+# # render_timer = false
+# # persistent_logging = false
+# # log_level = "Warn"
+# # renderer = "None" # Auto, Gles2, Glsl3
+#
+# # Remember to restart Alacritty or use `Ctrl+Shift+R` (if enabled) to reload the config.
+# #
+
+# ~/.config/alacritty/alacritty.toml
+# Author: [Your Name]
+# Date: August 13, 2025
+# Description: Configuration for Alacritty, a GPU-accelerated terminal emulator,
+# tailored for a Tmux and Neovim development workflow with a Tokyo Night-inspired theme.
+
+# === ENVIRONMENT ===
+# [env]
+# TERM = "xterm-256color"
+#
+#=== WINDOW ===
+# [window]
+# padding = { x = 6, y = 6 }
+# decorations = "Full"
+
+# === FONT ===
+# [font]
+# size = 12.0
+# [font.normal]
+# family = "FiraCode Nerd Font"
+# style = "Retina"
+
+# === COLORS ===
+[colors.primary]
+background = "#1a1b26"
+foreground = "#c0caf5"
+[colors.normal]
+black = "#15161e"
+red = "#f7768e"
+green = "#9ece6a"
+yellow = "#e0af68"
+blue = "#7aa2f7"
+magenta = "#bb9af7"
+cyan = "#7dcfff"
+white = "#a9b1d6"
+[colors.bright]
+black = "#414868"
+red = "#f7768e"
+green = "#9ece6a"
+yellow = "#e0af68"
+blue = "#7aa2f7"
+magenta = "#bb9af7"
+cyan = "#7dcfff"
+white = "#c0caf5"
+
+
+[env]
+LANG = "en_US.UTF-8"
+LC_ALL = "en_US.UTF-8"
+TERM = "xterm-256color"
+#
+# [shell]
+# program = "/bin/bash"
+# args = ["-c", "/usr/bin/tmux has-session -t main 2>/dev/null && /usr/bin/tmux attach-session -t main || /usr/bin/tmux new-session -s main-$(date +%s)"]
+#
+
+# [env]
+# LANG = "en_US.UTF-8"
+# LC_ALL = "en_US.UTF-8"
+# TERM = "xterm-256color"
+
+[terminal.shell]
+program = "/usr/local/bin/tmux"
+args = ["new-session", "-A", "-s", "main"]
+
+# # === SHELL ===
+# [terminal.shell]
+# # program = "/usr/bin/tmux"
+# program = "/usr/local/bin/tmux"
+#
+# args = ["new-session", "-As", "tmux"]
+#
+#
+# [env]
+# LANG = "en_US.UTF-8"
+# LC_ALL = "en_US.UTF-8"
+# TERM = "xterm-256color"
+# [env]
+# LANG = "en_US.UTF-8"
+# LC_ALL = "en_US.UTF-8"
+# TERM = "xterm-256color"
+#
+# === KEY BINDINGS ===
+[[keyboard.bindings]]
+key = "Enter"
+mods = "Alt"
+action = "ToggleFullscreen"
+# [[keyboard.bindings]]
+# key = "N"
+# mods = "Control|Alt"
+# chars = "\x00c"
+# [[keyboard.bindings]]
+# key = "X"
+# mods = "Control|Alt"
+# chars = "\x00x"
+# [[keyboard.bindings]]
+# key = "V"
+# mods = "Control|Alt"
+# chars = "\x00\""
+# [[keyboard.bindings]]
+# key = "H"
+# mods = "Control|Alt"
+# chars = "\x00%"
+# [[keyboard.bindings]]
+# key = "O"
+# mods = "Control|Alt"
+# chars = "\x00o"
+# [[keyboard.bindings]]
+# key = "R"
+# mods = "Control|Alt"
+# chars = "\x00r"
+
+# === ADDITIONAL FEATURES (COMMENTED) ===
+# Below are advanced Alacritty features and customizations that can be enabled by uncommenting.
+# Each feature includes a detailed explanation of its purpose and usage.
+
+# === IMPORTS ===
+# Import external TOML files for modularity (e.g., themes, keybindings).
+# Useful for keeping your configuration organized or sharing themes across setups.
+# import = [
+#   "~/.config/alacritty/themes/tokyo-night.toml", # Import a specific theme
+#   "~/.config/alacritty/keybindings.toml"         # Import custom keybindings
+# ]
+
+# === ENVIRONMENT ===
+# Additional environment variables for specific use cases.
+# Example: Force DPI scaling on X11 for high-DPI displays.
+# [env]
+# WINIT_X11_SCALE_FACTOR = "1.0" # Adjust for scaling issues on Linux
+# LC_CTYPE = "en_US.UTF-8"      # Ensure UTF-8 encoding for proper character rendering
+
+# === WINDOW ===
+# Advanced window settings for size, behavior, and appearance.
+[window]
+dimensions = { columns = 100, lines = 30 } # Set initial window size in characters
+dynamic_padding = true                     # Spread padding evenly
+opacity = 0.85                             # Slight transparency (requires compositor)
+startup_mode = "Maximized"                 # Start maximized instead of windowed
+title = "Alacritty - Dev"                  # Custom window title
+class = { instance = "AlacrittyDev", general = "Alacritty" } # Custom class for WM rules
+# gtk_theme_variant = "Dark"                 # Use dark theme variant (Linux/BSD)
+
+
+[debug]
+log_level = "Off"
+persistent_logging = false
+
+# === SCROLLING ===
+# Customize scrollback buffer and scrolling behavior.
+# [scrolling]
+# history = 20000           # Increase scrollback buffer for longer history
+# multiplier = 5            # Faster scrolling with mouse or touchpad
+# auto_scroll = false       # Prevent automatic scrolling to bottom on new output
+
+# === FONT ===
+# Additional font settings for fine-tuning appearance.
+[font]
+offset = { x = 1, y = 1 }         # Add extra space around characters
+glyph_offset = { x = 0, y = 1 }   # Adjust glyph positioning within cells
+builtin_box_drawing = true        # Use Alacritty's box drawing for better rendering
+[font.bold]
+family = "FiraCode Nerd Font"
+style = "Bold"
+[font.italic]
+family = "FiraCode Nerd Font"
+style = "Italic"
+[font.bold_italic]
+family = "FiraCode Nerd Font"
+style = "Bold Italic"
+
+# === COLORS ===
+# Additional color customizations for cursor, selection, and indexed colors.
+[colors.cursor]
+text = "#1a1b26"      # Text color under cursor
+cursor = "#c0caf5"    # Cursor color
+[colors.selection]
+text = "#c0caf5"      # Text color for selected text
+background = "#414868" # Background color for selected text
+# [colors.indexed]
+# 16 = "#ff9e64"       # Custom color for index 16 (used by some apps)
+# 17 = "#db4b4b"       # Custom color for index 17
+
+# === BELL ===
+# Customize terminal bell behavior (visual or audible alerts).
+[bell]
+animation = "EaseOutExpo" # Visual bell animation style
+duration = 100            # Visual bell flash duration (ms)
+color = "#ff5555"         # Red flash for visual bell
+command = "notify-send 'Terminal Bell'" # Run a command on bell (e.g., desktop notification)
+
+# === SELECTION ===
+# Customize text selection behavior.
+# [selection]
+# semantic_escape_chars = ",│`|:\"' ()[]{}<>\t" # Characters that separate words
+# save_to_clipboard = true                      # Auto-copy selection to clipboard
+
+# === CURSOR ===
+# Advanced cursor customization for appearance and behavior.
+# [cursor]
+# # [cursor.style]
+# shape = "Block"        # Alternative cursor shape
+# blinking = "Always"    # Always blink, even when focused
+# blink_interval = 500   # Faster blinking (ms)
+# unfocused_hollow = true # Hollow cursor when window is unfocused
+# thickness = 0.2        # Thicker cursor for Beam/Underline
+# [cursor.vi_mode_style]
+# shape = "Underline"    # Cursor shape in Vi mode (if used)
+# blinking = "Off"       # Disable blinking in Vi mode
+
+# === MOUSE ===
+# Customize mouse interaction behavior.
+# [mouse]
+# hide_when_typing = true # Hide cursor when typing for cleaner visuals
+# [[mouse.bindings]]
+# key = "Middle"
+# action = "Paste" # Right-click to paste
+# [[mouse.bindings]]
+# key = "Middle"
+# action = "Copy"         # Middle-click to copy
+
+# === HINTS ===
+# Enable clickable hints for URLs, file paths, etc.
+# Requires Alacritty 0.13+ and tools like xdg-open (Linux) or open (macOS).
+# [hints]
+# alphabet = "jfkdlsahgurieowpq" # Keys for hint labels
+# [[hints.enabled]]
+# regex = "(ipfs:|ipns:|magnet:|mailto:|gemini:|gopher:|https:|http:|news:|file:|git:|ssh:|ftp:)[^\u0000-\u001F\u007F-\u009F<>\"\\s{-}\\^⟨⟩`]+"
+# command = "xdg-open" # Use "open" on macOS
+# post_processing = true
+# mouse = { enabled = true, mods = "None" }
+# binding = { key = "U", mods = "Control|Shift" }
+
+# === KEY BINDINGS ===
+# Additional key bindings for common actions or Tmux integration.
+# [[keyboard.bindings]]
+# key = "Plus"
+# mods = "Control"
+# action = "IncreaseFontSize" # Ctrl++ to increase font size
+# [[keyboard.bindings]]
+# key = "Minus"
+# mods = "Control"
+# action = "DecreaseFontSize" # Ctrl+- to decrease font size
+# [[keyboard.bindings]]
+# key = "Key0"
+# mods = "Control"
+# action = "ResetFontSize"   # Ctrl+0 to reset font size
+# [[keyboard.bindings]]
+# key = "C"
+# mods = "Control|Shift"
+# action = "Copy"            # Explicit copy binding
+# [[keyboard.bindings]]
+# key = "V"
+# mods = "Control|Shift"
+# action = "Paste"           # Explicit paste binding
+# [[keyboard.bindings]]
+# key = "T"
+# mods = "Control|Alt"
+# chars = "\x00t"            # Ctrl+Alt+T sends Tmux prefix + t (clock)
+# [[keyboard.bindings]]
+# key = "L"
+# mods = "Control|Alt"
+# chars = "\x00;"            # Ctrl+Alt+L sends Tmux prefix + ; (last pane)
+# [[keyboard.bindings]]
+# key = "W"
+# mods = "Control|Alt"
+# chars = "\x00&"            # Ctrl+Alt+W sends Tmux prefix + & (kill window)
+# [[keyboard.bindings]]
+# key = "S"
+# mods = "Control|Alt"
+# chars = "\x00s"            # Ctrl+Alt+S sends Tmux prefix + s (choose session)
+
+# === WORKING DIRECTORY ===
+# Set the default working directory for new windows.
+# working_directory = "/home/user/projects" # Set to your preferred directory
+
+# === LIVE CONFIG RELOAD ===
+# Disable live config reload if you prefer manual reloads.
+# live_config_reload = false
+
+# === DEBUG ===
+# Enable debugging options for troubleshooting Alacritty issues.
+# [debug]
+# render_timer = true        # Log rendering times
+# persistent_logging = true  # Keep logs across sessions
+# log_level = "Debug"        # Increase log verbosity (Trace, Debug, Info, Warn, Error)
+# renderer = "Gles2"         # Force specific renderer (None, Gles2, Glsl3)
+
+# === ALTERNATIVE SHELLS ===
+# Configure alternative shells or commands to run on startup.
+# Example: Run Bash with login shell
+# [terminal.shell]
+# program = "/bin/bash"
+# args = ["--login"]
+# Example: Run Zsh with a specific configuration
+# [terminal.shell]
+# program = "/bin/zsh"
+# args = ["-l", "-c", "source ~/.zshrc"]
+
+# === ADVANCED COLOR THEMES ===
+# Example: Add a secondary theme (e.g., Nord) that can be swapped by importing.
+# [colors.primary]
+# background = "#2E3440" # Nord background
+# foreground = "#D8DEE9" # Nord foreground
+# [colors.normal]
+# black = "#3B4252"
+# red = "#BF616A"
+# green = "#A3BE8C"
+# yellow = "#EBCB8B"
+# blue = "#81A1C1"
+# magenta = "#B48EAD"
+# cyan = "#88C0D0"
+# white = "#E5E9F0"
+# [colors.bright]
+# black = "#4C566A"
+# red = "#BF616A"
+# green = "#A3BE8C"
+# yellow = "#EBCB8B"
+# blue = "#81A1C1"
+# magenta = "#B48EAD"
+# cyan = "#8FBCBB"
+# white = "#ECEFF4"
+
+# === TAB SUPPORT ===
+# Alacritty doesn't natively support tabs, but you can simulate them with Tmux.
+# Example: Launch Tmux with a new window for tab-like behavior
+# [[keyboard.bindings]]
+# key = "T"
+# mods = "Control|Shift"
+# chars = "\x00c" # Ctrl+Shift+T sends Tmux prefix + c (new window)
+
+# === SEARCH MODE ===
+# Enable search mode for finding text in the scrollback buffer.
+# [[keyboard.bindings]]
+# key = "F"
+# mods = "Control|Shift"
+# action = "SearchForward" # Start searching forward
+# [[keyboard.bindings]]
+# key = "B"
+# mods = "Control|Shift"
+# action = "SearchBackward" # Start searching backward
+
+# === VI MODE ===
+# Enable Vi-like key bindings for navigating the scrollback buffer.
+# [cursor.vi_mode_style]
+# shape = "Block"
+# blinking = "On"
+# [[keyboard.bindings]]
+# key = "V"
+# mods = "Control"
+# action = "ToggleViMode" # Toggle Vi mode for scrollback navigation
+
+# === CUSTOM COMMANDS ===
+# Run custom commands with key bindings (e.g., open a new Alacritty instance).
+[[keyboard.bindings]]
+key = "N"
+mods = "Control|Shift"
+command = { program = "alacritty", args = ["--working-directory", "/home/user"] }
+
+# === HINT HIGHLIGHTING ===
+# Customize the appearance of hints (e.g., URLs) when using the hints feature.
+# [hints]
+# [hints.enabled]
+# highlight = { fg = "#f7768e", bg = "#414868", bold = true } # Highlight style for hints
+
+# === Notes ===
+# - Restart Alacritty or use Ctrl+Shift+R (if live_config_reload is true) to apply changes.
+# - Ensure FiraCode Nerd Font is installed for proper icon/glyph rendering.
+# - For Tmux key bindings, ensure Tmux prefix is Ctrl+Space and adjust chars accordingly.
+# - Use `alacritty --print-events` for debugging key bindings or events.
+# - Find additional themes at https://github.com/alacritty/alacritty-theme or create your own.
+# - Check Alacritty's GitHub for the latest features and configuration options.
