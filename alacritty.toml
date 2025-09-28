@@ -428,7 +428,9 @@ TERM = "xterm-256color"
 
 [terminal.shell]
 program = "/usr/local/bin/tmux"
-args = ["new-session", "-A", "-s", "main"]
+# args = ["new-session", "-A", "-s", "main"]
+args= ["-lc","/home/arif/bin/tmux-smart.sh"]
+
 
 # # === SHELL ===
 # [terminal.shell]
